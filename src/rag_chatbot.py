@@ -26,7 +26,7 @@ import time
 from collections import defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
-
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 
 # External deps (kept as in your original)
@@ -59,7 +59,8 @@ NUMBERED_PART_RE = re.compile(r"\b(\d+)(?:\.\d+)*\b")
 SECTION_HEADING_RE = re.compile(r"\b\d+(?:\.\d+)+\b")
 
 def now_iso() -> str:
-    return datetime.utcnow().isoformat() + "Z"
+    """Return current UTC time in ISO 8601 format with 'Z' suffix."""
+    return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
 
 def clamp01(x: float) -> float:
     return max(0.0, min(1.0, x))
