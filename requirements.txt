@@ -1,0 +1,11 @@
+bs4
+langchain
+langchain-core
+langchain-community
+langchain-chroma
+langchain-google-genai
+langchain-google-vertexai
+python-dotenv
+chromadb
+spacy
+streamlit
