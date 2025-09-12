@@ -4,7 +4,7 @@ SourceBot scrapes content from a website, cleans and chunks the text, generates 
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 ```bash
