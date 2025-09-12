@@ -23,6 +23,7 @@ import zipfile
 import time
 from datetime import datetime
 from typing import Any, Dict, List, Optional
+from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from tqdm import tqdm
@@ -62,9 +63,10 @@ else:
     gcs_client = storage.Client()
 
 
-# Small helpers
+# Small helpers (Exact time)
 def now_iso() -> str:
-    return datetime.utcnow().isoformat() + "Z"
+    """Return current UTC time in ISO 8601 format with 'Z' suffix."""
+    return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
 
 
 def ensure_dir(path: str) -> None:
