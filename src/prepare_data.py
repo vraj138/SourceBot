@@ -58,7 +58,7 @@ def clean_irs_content(text: str) -> str:
     if not text:
         return ""
 
-    # Remove some obvious nav-like lines that sometimes appear in scraped text
+    # Remove some obvious navigtion like lines that sometimes appear in scraped text
     navigation_patterns = [
         r'^\s*Home\s*$',               # "Home" alone on a line
         r'^\s*IRM\s*$',                # "IRM" alone
